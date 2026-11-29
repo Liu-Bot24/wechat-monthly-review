@@ -140,6 +140,10 @@
 - 插件出错时，只记一行提示，不影响月报。
 - 插件在本程序里运行，权限和本程序相同，所以只安装你信任的插件包。
 
+本仓库 `plugins\` 下的插件：
+
+- [月度索引](plugins/月度索引/README.md)：每个月的月报写好后，为这个月写出带归档位置的月度索引。插件包在 [Releases](https://github.com/Liu-Bot24/wechat-monthly-review/releases) 里单独下载。
+
 ## 从源码运行与打包
 
 需要 Python 3.11 以上。

@@ -20,6 +20,9 @@ reports/
 build/
 dist/
 
+# A plugin's own settings stay on the machine
+plugins/*/config.json
+
 # Python
 __pycache__/
 *.pyc
