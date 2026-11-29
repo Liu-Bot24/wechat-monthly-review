@@ -121,6 +121,16 @@ def _mr():
         exe = exe.parent / 'python.exe'
     return [str(exe), str(ROOT / 'tools' / 'run_mr.py')]
 
+def child_env():
+    """The environment of a run started from the window: the same configuration and the same archive index.
+    A home given by MR_HOME keeps its machine folders inside it, so the cache is passed too; without it a run would
+    number messages in an index of its own, and the numbers in what it writes would open other messages in the window."""
+    env = {**os.environ, 'PYTHONPATH': str(ROOT / 'src'), 'PYTHONIOENCODING': 'utf-8', 'PYTHONUNBUFFERED': '1',
+           'MR_HOME': str(config.HOME), 'MR_CACHE': str(config.cache_dir())}
+    if FROZEN:
+        env['PYINSTALLER_RESET_ENVIRONMENT'] = '1'     # mr.exe is its own frozen program, not a child of this one
+    return env
+
 def _plugin_dir(job):
     return config.HOME / '插件' / job['plugin']
 
@@ -332,10 +342,7 @@ class Jobs:
             prog.unlink()                 # a stale file from the last run must not look like this one
         except OSError:
             pass
-        env = {**os.environ, 'PYTHONPATH': str(ROOT / 'src'), 'PYTHONIOENCODING': 'utf-8', 'PYTHONUNBUFFERED': '1',
-               'MR_HOME': str(config.HOME)}
-        if FROZEN:
-            env['PYINSTALLER_RESET_ENVIRONMENT'] = '1'     # mr.exe is its own frozen program, not a child of this one
+        env = child_env()
         with log.open('a', encoding='utf-8') as f:
             f.write(f'\n===== {time.strftime("%Y-%m-%d %H:%M:%S")} {KINDS[job["kind"]]} {" ".join(command(job))} =====\n')
         out = log.open('a', encoding='utf-8')

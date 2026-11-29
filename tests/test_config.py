@@ -5,7 +5,7 @@ import unittest
 import zipfile
 from pathlib import Path
 from unittest import mock
-from mr import config
+from mr import config, jobs
 
 
 class BundleTest(unittest.TestCase):
@@ -132,6 +132,11 @@ class BundleTest(unittest.TestCase):
                 old.mkdir()
                 (old / 'archive-index.sqlite-wal').write_bytes(b'other')
                 self.assertEqual(config.cache_dir(), new)
+                self.assertFalse(old.exists())
+                # A run started from the window numbers messages in the window's index, so its links open the same messages.
+                with mock.patch.dict('os.environ', jobs.child_env()):
+                    self.assertEqual(config._home(), home)
+                    self.assertEqual(config.cache_dir(), new)
                 self.assertFalse(old.exists())
                 # A move cut off after the rename in place is redone on the next start.
                 profile = home / 'webview'
