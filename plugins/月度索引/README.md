@@ -12,7 +12,7 @@
 
 ## 安装
 
-1. 从 [Releases](https://github.com/Liu-Bot24/wechat-monthly-review/releases) 下载插件包 `月度索引-<版本>.zip`。
+1. 从 [Releases](https://github.com/Liu-Bot24/wechat-monthly-review/releases) 下载月度索引的插件包 `ChatMonthly-Plugin-MonthlyIndex-<版本>.zip`。
 2. 打开消息月报，进入「设置 › 插件」，选择这个文件，点「安装」。
 3. 装好后插件是关闭的，不会写任何文件。卡片上的「月度索引文件夹」已经填好默认位置：月报文件夹里的 `月度索引`，和 `正式月报`、`原始材料` 并列。要放在别处就改掉，规则是：不能是月报文件夹或归档目录本身，也不能包含它们（可以在它们里面）；不能是 `原始材料` 或 `正式月报`，也不能在它们里面或包含它们。
 4. 勾选「启用」。这时才会创建这个文件夹；位置不合适时会拒绝启用，并说明原因。
